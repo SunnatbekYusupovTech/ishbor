@@ -44,10 +44,19 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     return <main className="container py-6 md:py-10">{children}</main>;
   }
 
+  // `/` is the guest landing page (signed-in users are redirected to
+  // `/jobs` by the page itself) and `/login` + `/register` are standalone
+  // auth pages (`components/auth/AuthShell`): each brings its own header,
+  // so none of them gets the dashboard shell.
+  if (pathname === '/' || pathname === '/login' || pathname === '/register') {
+    return <main>{children}</main>;
+  }
+
   // The right widget panel is secondary info (verification/saved/quick
-  // links) — only worth the screen space on the two "hub" pages, and only
-  // once someone's actually signed in (handled inside `RightSidebar`).
-  const showRightSidebar = pathname === '/' || pathname.startsWith('/u/');
+  // links) — only worth the screen space on the two "hub" pages (the jobs
+  // feed and profiles), and only once someone's actually signed in
+  // (handled inside `RightSidebar`).
+  const showRightSidebar = pathname === '/jobs' || pathname.startsWith('/u/');
 
   return (
     <SidebarSlotProvider>

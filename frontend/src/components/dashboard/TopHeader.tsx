@@ -47,7 +47,7 @@ export function TopHeader({
   const onSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const q = query.trim();
-    router.push((q ? `/?q=${encodeURIComponent(q)}` : '/') as '/');
+    router.push((q ? `/jobs?q=${encodeURIComponent(q)}` : '/jobs') as '/jobs');
   };
 
   return (

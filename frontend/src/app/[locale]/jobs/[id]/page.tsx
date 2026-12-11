@@ -61,7 +61,7 @@ export default function JobDetailPage() {
         <Briefcase className="h-12 w-12 text-muted-foreground/40" />
         <p className="text-sm text-muted-foreground">{error ?? t('loadError')}</p>
         <Link
-          href="/"
+          href="/jobs"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -76,7 +76,7 @@ export default function JobDetailPage() {
       {/* Breadcrumb — back to all listings */}
       <nav className="mb-4 flex items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb">
         <Link
-          href="/"
+          href="/jobs"
           className="inline-flex items-center gap-1 font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -91,7 +91,7 @@ export default function JobDetailPage() {
         mode="page"
         onHide={() => {
           hiddenJobs.hide(job.id);
-          router.replace('/');
+          router.replace('/jobs');
         }}
       />
     </div>

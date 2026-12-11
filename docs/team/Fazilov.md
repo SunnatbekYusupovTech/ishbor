@@ -55,7 +55,7 @@ Butun ilovaning ko'rinishi (UI/UX) va test savollari bazasi. Sayt zamonaviy, qul
 - [x] **Dizayn-token'lar hh palitrasiga o'tkazildi** (`globals.css`, `tailwind.config.ts`):
   ko'k `primary` = yagona harakat aksenti, qizil `brand` = faqat logo/xato, `success` yashil
   = maosh. Light: och-kulrang canvas + oq "orol" kartalar; dark ham moslandi.
-- [x] **E'lonlar sahifasi ikki ustunli** (`app/[locale]/page.tsx`): keng qidiruv + rol
+- [x] **E'lonlar sahifasi ikki ustunli** (`app/[locale]/jobs/page.tsx`; 2026-12-10gacha `page.tsx`): keng qidiruv + rol
   segmenti; chapda sticky sidebar vidjetlar (Saqlanganlar, Filtrlar, Saqlangan qidiruvlar
   preset'lari, malaka-promo, mehmon-kirish), o'ngda bitta ustunli keng karta lentasi +
   skeleton/empty/error holatlar.

@@ -54,17 +54,23 @@ function parseSalaryRange(salary?: string): { salaryMin?: number; salaryMax?: nu
 }
 
 /**
- * GET /api/jobs?type=&level=&stack=&keyword=&location=&salaryMin=&salaryMax=&sort=
- * PUBLIC — browse listings.
+ * GET /api/jobs?type=&level=&stack=&keyword=&location=&salaryMin=&salaryMax=&sort=&postedBy=
+ * PUBLIC — browse listings. `postedBy` (a user id) narrows to one author's
+ * listings: the employer's "My vacancies" tab on the feed.
  */
 export const listJobs = asyncHandler(async (req: Request, res: Response) => {
-  const { type, level, stack, keyword, location, salaryMin, salaryMax, sort } = req.query as Record<string, string | undefined>;
+  const { type, level, stack, keyword, location, salaryMin, salaryMax, sort, postedBy } = req.query as Record<
+    string,
+    string | undefined
+  >;
 
   // Every clause lives in one `$and` array — safe to wrap even a single member.
   const and: Record<string, unknown>[] = [];
 
   if (type) and.push({ type });
   if (level) and.push({ level });
+  // Already checked to be a 24-hex ObjectId by `listJobsSchema`.
+  if (postedBy) and.push({ postedBy });
 
   // `stack` now carries a comma-separated list of wanted stacks. A listing
   // matches when ANY of its `stacks` overlaps the wanted set — or, for legacy

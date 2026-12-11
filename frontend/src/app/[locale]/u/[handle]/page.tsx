@@ -145,7 +145,7 @@ export default function FreelancerProfilePage() {
         <h1 className="mt-4 text-lg font-semibold">{t('notFound')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{error ?? t('notFoundHint')}</p>
         <Button asChild variant="outline" className="mt-5">
-          <Link href="/">
+          <Link href="/jobs">
             <ArrowLeft className="h-4 w-4" />
             {t('backToJobs')}
           </Link>

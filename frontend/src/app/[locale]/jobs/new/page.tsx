@@ -197,7 +197,8 @@ function JobForm({
         contactTelegram: form.contactTelegram || undefined,
         ...(isEmployer ? { company: form.company, level: form.level } : {}),
       });
-      router.push('/');
+      // An employer's feed shows workers, so land on their own vacancies instead.
+      router.push(isEmployer ? ('/jobs?mine=1' as '/jobs') : '/jobs');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : t('error'));
     } finally {

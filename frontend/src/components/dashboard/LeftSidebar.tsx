@@ -10,7 +10,7 @@ import { useSidebarSlotContent } from '@/components/dashboard/SidebarSlotContext
 import { cn } from '@/lib/utils';
 
 const links = [
-  { href: '/', key: 'jobs' },
+  { href: '/jobs', key: 'jobs' },
   { href: '/leaderboard', key: 'leaderboard' },
   { href: '/jobs/new', key: 'post' },
   { href: '/messages', key: 'messages' },

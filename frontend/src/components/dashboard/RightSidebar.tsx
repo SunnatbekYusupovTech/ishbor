@@ -165,14 +165,14 @@ function GuestRightSidebar() {
           <h2 className="mt-3 text-sm font-bold">{t('guestTitle')}</h2>
           <p className="mt-1.5 text-xs text-muted-foreground">{t('guestBody')}</p>
           <Button asChild size="sm" className="mt-3 w-full">
-            <Link href="/login">
+            <Link href="/register">
               {t('guestCta')}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">
             {t('guestLoginHint')}{' '}
-            <Link href="/login?mode=login" className="font-medium text-primary hover:underline">
+            <Link href="/login" className="font-medium text-primary hover:underline">
               {t('guestLoginCta')}
             </Link>
           </p>

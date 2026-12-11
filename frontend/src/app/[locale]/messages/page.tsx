@@ -270,7 +270,7 @@ export default function MessagesPage() {
                 <MessageCircle className="h-12 w-12 opacity-40" />
                 <p className="max-w-sm text-sm">{t('emptyPane')}</p>
                 <Button asChild variant="outline" size="sm">
-                  <Link href="/">{t('emptyCta')}</Link>
+                  <Link href="/jobs">{t('emptyCta')}</Link>
                 </Button>
               </div>
             )}

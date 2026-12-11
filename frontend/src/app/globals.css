@@ -171,3 +171,176 @@
     opacity: 1;
   }
 }
+
+/*
+ * Landing motion — AOS-style, without the `aos` library.
+ *
+ * Scroll reveal: mark an element `data-aos="fade-up"` (also `fade-down`,
+ * `fade-left`, `fade-right`, `zoom-in`, `zoom-out`, `grow-x`, `grow-y`,
+ * `fade`), optionally `data-aos-delay="150"` (ms, steps of 50 up to 1200) and
+ * `data-aos-duration="1200"` (600 / 1200 / 1600 / 2000; default 900).
+ * `components/landing/ScrollReveal.tsx` sets `html[data-aos-ready]` once it
+ * runs and adds `data-aos-in` when the element scrolls into view, once.
+ * Without JS, or with reduced motion, nothing is ever hidden.
+ *
+ * Load intro (the hero, already on screen): `data-intro="fade-up"` (also
+ * `fade-down`, `fade-left`, `blur-up`, `zoom-out`, `grow-x`) plays a CSS
+ * animation on page load, no JS needed; `data-aos-delay` works here too.
+ *
+ * Only the individual `translate`/`scale` properties move, never `transform`,
+ * so Tailwind's own rotate/translate classes on the same element keep working.
+ * Don't put `data-aos` on an element with its own `transition-*` class (links,
+ * buttons): wrap it instead, the reveal transition would replace it.
+ */
+@property --aos-delay {
+  syntax: '<time>';
+  inherits: false;
+  initial-value: 0ms;
+}
+@property --aos-duration {
+  syntax: '<time>';
+  inherits: false;
+  initial-value: 900ms;
+}
+
+[data-aos-delay='50'] { --aos-delay: 50ms; }
+[data-aos-delay='100'] { --aos-delay: 100ms; }
+[data-aos-delay='150'] { --aos-delay: 150ms; }
+[data-aos-delay='200'] { --aos-delay: 200ms; }
+[data-aos-delay='250'] { --aos-delay: 250ms; }
+[data-aos-delay='300'] { --aos-delay: 300ms; }
+[data-aos-delay='350'] { --aos-delay: 350ms; }
+[data-aos-delay='400'] { --aos-delay: 400ms; }
+[data-aos-delay='450'] { --aos-delay: 450ms; }
+[data-aos-delay='500'] { --aos-delay: 500ms; }
+[data-aos-delay='550'] { --aos-delay: 550ms; }
+[data-aos-delay='600'] { --aos-delay: 600ms; }
+[data-aos-delay='650'] { --aos-delay: 650ms; }
+[data-aos-delay='700'] { --aos-delay: 700ms; }
+[data-aos-delay='750'] { --aos-delay: 750ms; }
+[data-aos-delay='800'] { --aos-delay: 800ms; }
+[data-aos-delay='850'] { --aos-delay: 850ms; }
+[data-aos-delay='900'] { --aos-delay: 900ms; }
+[data-aos-delay='950'] { --aos-delay: 950ms; }
+[data-aos-delay='1000'] { --aos-delay: 1000ms; }
+[data-aos-delay='1050'] { --aos-delay: 1050ms; }
+[data-aos-delay='1100'] { --aos-delay: 1100ms; }
+[data-aos-delay='1150'] { --aos-delay: 1150ms; }
+[data-aos-delay='1200'] { --aos-delay: 1200ms; }
+[data-aos-duration='600'] { --aos-duration: 600ms; }
+[data-aos-duration='1200'] { --aos-duration: 1200ms; }
+[data-aos-duration='1600'] { --aos-duration: 1600ms; }
+[data-aos-duration='2000'] { --aos-duration: 2000ms; }
+
+[data-aos='grow-x'],
+[data-intro='grow-x'] {
+  transform-origin: left center;
+}
+[data-aos='grow-y'] {
+  transform-origin: center top;
+}
+
+/* Hidden until revealed. No transition here, so hiding is instant and only
+   the way in animates. */
+html[data-aos-ready] [data-aos]:not([data-aos-in]) {
+  opacity: 0;
+}
+html[data-aos-ready] [data-aos='fade-up']:not([data-aos-in]) {
+  translate: 0 44px;
+}
+html[data-aos-ready] [data-aos='fade-down']:not([data-aos-in]) {
+  translate: 0 -44px;
+}
+html[data-aos-ready] [data-aos='fade-left']:not([data-aos-in]) {
+  translate: 56px 0;
+}
+html[data-aos-ready] [data-aos='fade-right']:not([data-aos-in]) {
+  translate: -56px 0;
+}
+html[data-aos-ready] [data-aos='zoom-in']:not([data-aos-in]) {
+  scale: 0.9;
+}
+html[data-aos-ready] [data-aos='zoom-out']:not([data-aos-in]) {
+  scale: 1.12;
+}
+html[data-aos-ready] [data-aos='grow-x']:not([data-aos-in]) {
+  scale: 0 1;
+}
+html[data-aos-ready] [data-aos='grow-y']:not([data-aos-in]) {
+  scale: 1 0;
+}
+html[data-aos-ready] [data-aos][data-aos-in] {
+  transition-property: opacity, translate, scale;
+  transition-duration: var(--aos-duration);
+  transition-delay: var(--aos-delay);
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* `backwards` only: the start frame holds during the delay, and once the
+     animation ends nothing stays applied (no lingering stacking context
+     over the nav's dropdowns). */
+  [data-intro] {
+    animation-duration: 1s;
+    animation-delay: var(--aos-delay);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: backwards;
+  }
+  [data-intro='fade-up'] {
+    animation-name: aos-intro-fade-up;
+  }
+  [data-intro='fade-down'] {
+    animation-name: aos-intro-fade-down;
+  }
+  [data-intro='fade-left'] {
+    animation-name: aos-intro-fade-left;
+  }
+  [data-intro='blur-up'] {
+    animation-name: aos-intro-blur-up;
+    animation-duration: 1.2s;
+  }
+  [data-intro='zoom-out'] {
+    animation-name: aos-intro-zoom-out;
+    animation-duration: 2.8s;
+  }
+  [data-intro='grow-x'] {
+    animation-name: aos-intro-grow-x;
+    animation-duration: 1.4s;
+  }
+}
+
+@keyframes aos-intro-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+@keyframes aos-intro-fade-down {
+  from {
+    opacity: 0;
+    translate: 0 -16px;
+  }
+}
+@keyframes aos-intro-fade-left {
+  from {
+    opacity: 0;
+    translate: 48px 0;
+  }
+}
+@keyframes aos-intro-blur-up {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    filter: blur(12px);
+  }
+}
+@keyframes aos-intro-zoom-out {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes aos-intro-grow-x {
+  from {
+    scale: 0 1;
+  }
+}

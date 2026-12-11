@@ -35,8 +35,8 @@ backend/src/
   data/        questions (savollar bazasi)
   scripts/     seed
 frontend/src/
-  app/[locale]/ page (e'lonlar), login, leaderboard, test, jobs/new, layout
-  components/   JobCard, JobDetailDialog, rating, badges, SiteNav,
+  app/[locale]/ page (landing), jobs (e'lonlar), jobs/new, login, leaderboard, test, layout
+  components/   landing/*, JobCard, JobDetailDialog, rating, badges, SiteNav,
                 QuestionCard, Timer, ResultCard, AntiCheat*, ui/*
   hooks/        useCountdown, useHeartbeat, useAntiCheat, useExamLockdown, useFullscreen
   lib/          api (fetch klient), socket, utils (cn)
@@ -67,6 +67,45 @@ Muhit o'zgaruvchilari: `backend/.env` (namuna: `backend/.env.example`),
 
 ## Yaqinda qilingan ishlar
 
+- **Ish beruvchi lentasi — vakansiyalar o'rniga ishchilar (2026-12-11):**
+  rol `employer` bo'lsa `/jobs` ishchilarning rezyumelarini ko'rsatadi, tablari
+  "Ishchilar" va "Mening vakansiyalarim" (o'z vakansiyalari — arizalarga shu
+  yerdan kiriladi). Mehmon va seeker uchun lenta o'zgarmagan. Backend: `GET /jobs`ga
+  ixtiyoriy `postedBy` filtri (yangi model/massiv yo'q, test:
+  `jobController.postedBy.test.ts`). Rol jonli almashtirilsa lenta reload'siz
+  moslashadi. Batafsil: `frontend/CLAUDE.md` → "Marshrutlar → jobs/page.tsx".
+
+- **Landing'ga scroll animatsiyalari (2026-12-11):** AOS uslubidagi
+  `data-aos`/`data-aos-delay`/`data-aos-duration` atributlari — lekin `aos`
+  kutubxonasisiz (yangi dependency yo'q): CSS (`globals.css` → "Landing
+  motion") + bitta `IntersectionObserver` (`components/landing/ScrollReveal.tsx`).
+  Hero sahifa ochilganda o'z intro'sini o'ynaydi (`data-intro`, faqat CSS).
+  JS'siz va `prefers-reduced-motion`da hech narsa yashirilmaydi. Hero
+  nav'idagi Kirish/Ro'yxatdan o'tish tugmalariga yon tomondan "supuriladigan"
+  hover foni qo'shildi. Batafsil: `frontend/CLAUDE.md` → "components/landing".
+
+- **Alohida `/login` va `/register` sahifalari (2026-12-10):** bitta `/login`
+  sahifasidagi register/login tablari ikki alohida sahifaga ajratildi, ikkalasi
+  landing uslubidagi `components/auth/AuthShell` ichida (dashboard qobig'isiz,
+  `SiteChrome`). Ro'yxatdan o'tish havolalari endi `/register`ga, kirish —
+  `/login`ga; eski `?mode=register` → `/register`. `?next=` endi
+  `safeInternalPath` bilan tekshiriladi (open-redirect yopildi). Yangi `auth`
+  kalitlari (uz/ru/en): `loginHeading`, `registerHeading`, `noAccount`,
+  `haveAccount`, aside matnlari va h.k. Shu bilan birga landing hero'si bitta
+  ekran balandligiga keltirildi — matnlar birinchi ekranda scroll'siz ko'rinadi.
+- **Bosh sahifa (landing) + e'lonlar `/jobs`ga ko'chdi (2026-12-10):** `/` endi
+  mehmonlar uchun landing — Ishzone nima, odam saytda nima qila olishi va
+  imkoniyatlar (7 bo'lim: hero, nima uchun, qanday ishlaydi, halol test va
+  darajalar, imkoniyatlar, ish beruvchilarga, yakuniy CTA + footer). Tizimga
+  kirgan foydalanuvchi `/` ni ochsa `/jobs`ga yo'naltiriladi (server tomonda,
+  `ishzone_authed` UI belgisi bo'yicha). E'lonlar lentasi `app/[locale]/page.tsx`
+  → `app/[locale]/jobs/page.tsx` (`git mv`, kod o'zgarmagan); unga ishora
+  qilgan havolalar (sidebar, header qidiruvi `/jobs?q=`, `jobs/[id]` breadcrumb,
+  `jobs/new`, `messages`, `role-select`, `u/[handle]`, login'dan keyingi default)
+  va backend Google callback'i (mavjud akkaunt → `/jobs?googleAuth=1`) yangilandi.
+  Yangi: `components/landing/*`, `public/landing/*.jpg`, `landing` namespace
+  (uz/ru/en). Batafsil: `frontend/CLAUDE.md` → "Marshrutlar" va "Asosiy
+  komponentlar".
 - **E'lon detal sahifasi + chat badge jonli yangilanishi (2026-08-11):**
   chat suhbatining `job` banneri `/jobs/<id>`ga ishora qilardi, lekin bu route
   yo'q edi — 404 berardi. Yangi `frontend/src/app/[locale]/jobs/[id]/page.tsx`:
@@ -112,7 +151,7 @@ Muhit o'zgaruvchilari: `backend/.env` (namuna: `backend/.env.example`),
   OAuth oqimi yagona redirect edi — shu sabab Google orqali yangi ro'yxatdan
   o'tgan foydalanuvchi endi **`/role-select`** sahifasiga tushadi
   (`GET /auth/google/callback` `created` bo'lsa `/role-select?googleAuth=1`ga,
-  aks holda `/`ga redirect qiladi; `RoleSelectPage` `useCurrentUser`ning
+  aks holda `/`ga (2026-12-10dan: `/jobs`ga) redirect qiladi; `RoleSelectPage` `useCurrentUser`ning
   `googleAuth` markerini kutib, keyin `api.updateMe({ role })` bilan saqlaydi).
   Bundan tashqari rol endi **istalgan payt o'zgartiriladi**: `PATCH /auth/me`
   `role` maydonini qabul qiladi (faqat `employer|seeker`, `admin` emas),

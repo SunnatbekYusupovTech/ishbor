@@ -52,7 +52,7 @@ export default function RoleSelectPage() {
     setError(null);
     try {
       await api.updateMe({ role });
-      router.push('/');
+      router.push('/jobs');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : t('genericError'));
       setSaving(false);
@@ -77,7 +77,7 @@ export default function RoleSelectPage() {
             {saving ? t('pleaseWait') : t('roleContinue')}
           </Button>
           <p className="text-center">
-            <Link href="/" className="text-sm text-muted-foreground underline-offset-2 hover:underline">
+            <Link href="/jobs" className="text-sm text-muted-foreground underline-offset-2 hover:underline">
               {t('roleSkip')}
             </Link>
           </p>
