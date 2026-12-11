@@ -14,7 +14,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000';
  * third-party-cookie restrictions the way the GIS button sometimes does in
  * embedded/in-app browsers.
  */
-export function GoogleSignInButton() {
+export function GoogleSignInButton({ className }: { className?: string } = {}) {
   const t = useTranslations('auth');
   const clientIdConfigured = Boolean(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID);
 
@@ -25,6 +25,7 @@ export function GoogleSignInButton() {
       href={`${API_URL}/api/auth/google`}
       className={cn(
         'flex h-9 w-full items-center justify-center gap-2 rounded-md border border-input bg-background text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground',
+        className,
       )}
     >
       <GoogleGlyph className="h-4 w-4 shrink-0" />

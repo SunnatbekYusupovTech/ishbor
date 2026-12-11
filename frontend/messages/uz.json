@@ -86,7 +86,21 @@
     "useAnotherEmail": "Boshqa email ishlatish",
     "orDivider": "yoki",
     "continueWithGoogle": "Google orqali davom etish",
-    "googleError": "Google orqali kirish amalga oshmadi. Qayta urinib ko'ring."
+    "googleError": "Google orqali kirish amalga oshmadi. Qayta urinib ko'ring.",
+    "loginHeading": "Qaytganingizdan xursandmiz",
+    "loginSubheading": "Hisobingizga kiring — e'lonlar, arizalar va suhbatlaringiz shu yerda.",
+    "noAccount": "Hisobingiz yo'qmi?",
+    "registerLink": "Ro'yxatdan o'ting",
+    "registerHeading": "Hisob yarating",
+    "registerSubheading": "Bir daqiqa kifoya — keyin testni topshirib, tasdiqlangan daraja olasiz.",
+    "haveAccount": "Hisobingiz bormi?",
+    "loginLink": "Kiring",
+    "loginAsideTitle": "Bilimingiz — eng kuchli rezyumengiz.",
+    "loginAsideBody": "Tasdiqlangan darajangiz har bir arizangizga birga boradi.",
+    "registerAsideTitle": "Bitta hisob — test, e'lonlar va suhbat.",
+    "registerPerk1": "Har yo'nalish bo'yicha tasdiqlangan daraja",
+    "registerPerk2": "Ariza yuboring va ish beruvchi bilan shu yerda yozishing",
+    "registerPerk3": "Darajalar, portfolio va sharhlar bilan ommaviy profil"
   },
   "jobs": {
     "title": "Ish e'lonlari",
@@ -156,7 +170,14 @@
     "hiddenEmpty": "Yashirilgan e'lonlar yo'q.",
     "unhide": "Qaytarish",
     "restoreAll": "Barchasini qaytarish",
-    "backToAll": "Barcha e'lonlar"
+    "backToAll": "Barcha e'lonlar",
+    "tabWorkers": "Ishchilar",
+    "tabMyVacancies": "Mening vakansiyalarim",
+    "workersTitle": "Ishchilar",
+    "workersSubtitle": "Ish qidiruvchilarning rezyumelari, tasdiqlangan darajasi bilan. Yo'nalish va daraja bo'yicha filtrlang.",
+    "myVacanciesTitle": "Mening vakansiyalarim",
+    "myVacanciesSubtitle": "Siz joylagan vakansiyalar. Arizalarni har bir vakansiyaning ichida ko'rasiz.",
+    "myVacanciesEmpty": "Siz hali vakansiya joylamagansiz."
   },
   "header": {
     "city": "Toshkent",
@@ -575,6 +596,170 @@
       "inappropriate": "Nomaqbul kontent",
       "incorrect-salary": "Noto'g'ri maosh ko'rsatilgan",
       "fake": "Soxta e'lon"
+    }
+  },
+  "landing": {
+    "nav": {
+      "jobs": "E'lonlar",
+      "test": "Malaka testi",
+      "leaderboard": "Reyting",
+      "employers": "Ish beruvchilarga",
+      "login": "Kirish",
+      "register": "Ro'yxatdan o'tish"
+    },
+    "hero": {
+      "eyebrow": "Malaka testi + ish e'lonlari · IT mutaxassislar uchun",
+      "title1": "Bilimingizni isbotlang.",
+      "title2": "Ishni tezroq toping.",
+      "lead": "Himoyalangan test topshiring va tasdiqlangan daraja oling. Ish beruvchilar sizni rezyumedagi so'zlar bo'yicha emas, natijangiz bo'yicha topadi.",
+      "ctaTest": "Testni boshlash",
+      "ctaJobs": "E'lonlarni ko'rish",
+      "employerHint": "Ish beruvchimisiz?",
+      "employerLink": "Vakansiya joylang",
+      "employerTail": "— nomzodlar darajasi bilan keladi.",
+      "cardRole": "Frontend dasturchi · Toshkent",
+      "cardVerified": "Tasdiqlangan",
+      "cardSteps": "4 / 6 pog'ona"
+    },
+    "why": {
+      "label": "Nima uchun Ishzone",
+      "statement": "Rezyumeda hamma <q>«React bilaman»</q> deb yozadi.",
+      "statementRest": "Ish beruvchi buni tekshira olmaydi, nomzod esa isbotlay olmaydi. Ishzone shu bo'shliqni yopadi.",
+      "seekerTitle": "Ish qidiruvchi uchun",
+      "seekerBody": "Bilimingiz test natijasi bilan tasdiqlanadi. Har yo'nalish bo'yicha darajangiz profilingizda va rezyume e'loningizda ko'rinadi.",
+      "employerTitle": "Ish beruvchi uchun",
+      "employerBody": "Nomzodning darajasi oldindan tekshirilgan. Har arizada uning to'liq profili, portfoliosi va sharhlari bor — suhbatdan oldin.",
+      "facts": {
+        "directions": {
+          "n": "4",
+          "title": "yo'nalish",
+          "body": "Frontend, Backend, Fullstack va Mobile"
+        },
+        "levels": {
+          "n": "6",
+          "title": "tasdiqlangan daraja",
+          "body": "Juniordan Kuchli Seniorgacha"
+        },
+        "languages": {
+          "n": "3",
+          "title": "til",
+          "body": "O'zbek, rus va ingliz tilida"
+        },
+        "profile": {
+          "n": "1",
+          "title": "havola",
+          "body": "/u/username — darajalar, portfolio va sharhlar bitta sahifada"
+        }
+      }
+    },
+    "how": {
+      "label": "Qanday ishlaydi",
+      "title": "Uch qadam —",
+      "titleMuted": "va darajangiz tasdiqlangan.",
+      "step1Title": "Yo'nalishni tanlang",
+      "step1Body": "Frontend, Backend, Fullstack yoki Mobile — keyin bilgan texnologiyalaringizni belgilang.",
+      "step2Title": "Testni topshiring",
+      "step2Body": "Har savolga vaqt beriladi. Test to'liq ekranda, kuzatuv ostida o'tadi — natija halol.",
+      "step3Title": "Daraja oling",
+      "step3Body": "Natija profilingizga yoziladi va tasdiqlangan darajangiz bilan rezyume joylay olasiz.",
+      "cta": "Testni boshlash",
+      "mock": {
+        "direction": "Yo'nalish",
+        "question": "Savol 7 / 15",
+        "questionText": "Komponentda <code>useEffect(fn, [])</code> qachon ishga tushadi?",
+        "optA": "Har bir render'dan keyin",
+        "optB": "Faqat birinchi mount'dan keyin",
+        "optC": "Faqat unmount paytida",
+        "optD": "State o'zgarishidan oldin",
+        "antiCheat": "Anti-cheat faol · 0",
+        "next": "Keyingisi",
+        "result": "Natija · Frontend",
+        "passed": "texnologiya o'tildi",
+        "verified": "{level} — tasdiqlandi",
+        "unlocked": "Rezyume joylash ochildi"
+      }
+    },
+    "fair": {
+      "label": "Halol test",
+      "title": "Halol test —",
+      "titleMuted": "ishonchli daraja.",
+      "body": "Daraja faqat test orqali beriladi — uni o'zingiz yozib qo'ya olmaysiz. Shuning uchun ish beruvchi unga ishonadi. Har o'tilgan texnologiya sizni bir pog'ona yuqoriga ko'taradi.",
+      "signals": {
+        "tab": "Boshqa oynaga o'tish",
+        "copy": "Nusxa olish / qo'yish",
+        "devtools": "DevTools ochilishi",
+        "fullscreen": "To'liq ekrandan chiqish"
+      },
+      "caption": "Har bir buzilish qayd etiladi va ogohlantirish beriladi. Chegaradan oshsa — test to'xtatiladi.",
+      "levelsCount": "daraja · har yo'nalishda",
+      "techCount": "{count} texnologiya",
+      "rule": "Frontend, Backend, Fullstack va Mobile — har biri uchun daraja alohida hisoblanadi."
+    },
+    "features": {
+      "label": "Imkoniyatlar",
+      "title": "Ish qidirishdan ishga kirishgacha —",
+      "titleMuted": "bitta joyda.",
+      "body": "E'lonlar, arizalar, suhbat va profilingiz bir-biriga bog'langan. Hech narsani boshqa saytga ko'chirish shart emas.",
+      "feedTitle": "E'lonlar lentasi",
+      "feedBody": "Vakansiya va rezyumelarni yo'nalish, daraja, viloyat va maosh bo'yicha saralang.",
+      "chatTitle": "Ariza va jonli chat",
+      "chatBody": "Ariza yuboring — suhbat o'zi ochiladi. Javoblar real vaqtda keladi.",
+      "profileTitle": "Ommaviy profil",
+      "profileBody": "Bitta havola — darajalar, portfolio va sharhlar.",
+      "rankTitle": "Reyting",
+      "rankBody": "Eng yaxshi natijalar — hammaga ko'rinadi.",
+      "rankCta": "To'liq reyting",
+      "extrasTitle": "Qulayliklar",
+      "extrasBody": "Lentani o'zingizga moslang.",
+      "extraSaved": "Saqlangan e'lonlar",
+      "extraHide": "Keraksiz e'lonni yashirish",
+      "extraBlock": "Kompaniyani yashirish",
+      "extraLangs": "O'zbek · Русский · English",
+      "extraDark": "Tungi rejim",
+      "mock": {
+        "vacancy": "Vakansiya",
+        "posted": "2 soat oldin",
+        "level": "Daraja",
+        "direction": "Yo'nalish",
+        "location": "Joylashuv",
+        "city": "Toshkent",
+        "region": "Toshkent sh.",
+        "contact": "Bog'lanish",
+        "accepted": "Ariza qabul qilindi",
+        "msg1": "Assalomu alaykum! Profilingizni ko'rdik. Ertaga qisqa suhbatga vaqtingiz bormi?",
+        "msg2": "Albatta, soat 11:00 menga qulay.",
+        "msg3": "Ajoyib, kelishdik. Manzilni yuboraman.",
+        "typing": "{name} yozmoqda…"
+      }
+    },
+    "employers": {
+      "label": "Ish beruvchilarga",
+      "title": "Nomzodni suhbatdan oldin",
+      "titleMuted": "bilib oling.",
+      "point1Strong": "Vakansiya joylang",
+      "point1": "— yo'nalish, daraja, maosh va viloyat bilan.",
+      "point2Strong": "Arizalarni to'liq ko'ring",
+      "point2": "— tasdiqlangan daraja, ko'nikmalar, portfolio va sharhlar.",
+      "point3Strong": "Qabul qiling yoki rad eting",
+      "point3": "— va shu yerning o'zida chatda gaplashing.",
+      "cta": "Vakansiya joylash",
+      "ctaSecondary": "Rezyumelarni ko'rish",
+      "mock": {
+        "applications": "Arizalar",
+        "applicationFor": "Ariza · {title}",
+        "message": "Salom! Vakansiyangiz qiziqtirdi — 2 yillik React tajribam va 6 ta loyiham portfolioda bor.",
+        "reviews": "8 ta sharh",
+        "accept": "Qabul qilish",
+        "reject": "Rad etish"
+      }
+    },
+    "final": {
+      "eyebrow": "Boshlash uchun bir daqiqa yetadi",
+      "title": "Keyingi ishingiz bitta testdan boshlanadi.",
+      "body": "Ro'yxatdan o'ting, yo'nalishingizni tanlang — testni o'zingizga qulay vaqtda topshiring."
+    },
+    "footer": {
+      "rights": "© {year} Ishzone"
     }
   }
 }

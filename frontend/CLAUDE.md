@@ -23,7 +23,9 @@ Muhit: `frontend/.env.local` → `NEXT_PUBLIC_API_URL` (default `http://localhos
 sinab ko'rilgan edi, lekin Vercel production build'ini buzgan, sababi to'liq
 aniqlanmagan; shu sabab qaytarilgan). Admin panelda chrome yo'qligi endi
 **`components/SiteChrome.tsx`** (client komponent) orqali — `usePathname()`
-`/admin` bilan boshlansa yalang'och `<main>` qaytaradi, aks holda pastdagi
+`/admin` bilan boshlansa yoki aynan `/` (mehmonlar uchun landing), `/login`,
+`/register` (alohida auth sahifalari) bo'lsa yalang'och `<main>` qaytaradi —
+ularning o'z header/footer'i bor — aks holda pastdagi
 3-ustunli dashboard qobig'i. `layout.tsx` (ildiz) shu `SiteChrome`ni
 `{children}` atrofida o'raydi — boshqa hech qanday layout fayli yo'q.
 
@@ -36,7 +38,7 @@ logikasi/state/API chaqiruvlarini **to'liq saqlab qoladi**, faqat joylashuvi
 o'zgaradi. Admin qamrovga kirmaydi (yuqoriga qarang).
 
 - **`TopHeader.tsx`** — yupqa, sticky: mobil hamburger, logo, global qidiruv
-  input (`Enter` → `/?q=<so'z>`ga o'tadi; `page.tsx` buni `saved=1` bilan bir
+  input (`Enter` → `/jobs?q=<so'z>`ga o'tadi; `jobs/page.tsx` buni `saved=1` bilan bir
   xil naqshda o'qib `query` state'ni to'ldiradi), `MessagesLink` (chat ikonkasi → `/messages`, `useChatUnread()`dan jonli o'qilmaganlar badge'i — socket eventlarida yangilanadi), `NotificationsBell` (bo'sh
   holat popover'i, backend'siz — eski SiteNav'dan ko'chirilgan), avatar (endi
   dropdown emas — to'g'ridan-to'g'ri `/u/<handle>`ga link, chunki to'liq menyu
@@ -49,7 +51,7 @@ o'zgaradi. Admin qamrovga kirmaydi (yuqoriga qarang).
   yuboradigan slot-kontent** (pastga qarang — jobs sahifasining filtrlari),
   profil-menyu qatorlari (My stacks/My projects/My reviews/Account settings —
   `/u/<handle>#anchor`), til/tema tugmalari, Chiqish (`LogoutDialog` shu yerda).
-- **`RightSidebar.tsx`** — faqat `SiteChrome`da `pathname === '/' ||
+- **`RightSidebar.tsx`** — faqat `SiteChrome`da `pathname === '/jobs' ||
   pathname.startsWith('/u/')` bo'lganda va faqat tizimga kirgan holda
   (`xl:` va undan yuqorida, `xl:w-72`): verifikatsiya xulosasi + "Testni
   topshirish" CTA, saqlangan e'lonlar mini-ro'yxati (`useFavorites()` faqat
@@ -59,14 +61,24 @@ o'zgaradi. Admin qamrovga kirmaydi (yuqoriga qarang).
   `LeftSidebar` layout darajasida (page'lardan tashqarida) yashagani uchun,
   jobs sahifasi o'z filter-JSX'ini shu context orqali "push" qiladi
   (`useEffect`, unmount'da `null`) — **hech qanday state/hook page'dan
-  chiqmaydi**, faqat render joyi o'zgaradi. Hozircha faqat `page.tsx`
+  chiqmaydi**, faqat render joyi o'zgaradi. Hozircha faqat `jobs/page.tsx`
   ishlatadi; yangi sahifa o'z sidebar-vidjetini xohlasa shu naqshni
   qaytarsin (route-group emas — mavjud pathname-check konvensiyasiga mos).
 - **`hooks/useCurrentUser.ts`** — `api.me()` + `ishzone:me-updated` tinglovchi
   bitta joyda (`SiteChrome`), natija `TopHeader`/`LeftSidebar`/`RightSidebar`ga
   prop sifatida uzatiladi — har biri alohida so'rov yubormasin deb.
 
-- `page.tsx` — **e'lonlar sahifasi** (asosiy): rol segmenti, qidiruv, card grid
+- `page.tsx` — **landing / bosh sahifa** (`2026-12-10`), faqat mehmonlar uchun:
+  saytga kirgan odamga Ishzone nima, nima qila olishi va imkoniyatlarini
+  ko'rsatadi. Server komponent: `cookies()`dan `AUTHED_MARKER`
+  (`ishzone_authed`, `lib/api.ts`dan export) o'qiladi — tizimga kirgan
+  foydalanuvchi darhol `/jobs`ga `redirect` qilinadi (marker faqat UI belgisi;
+  eskirgan marker bor-yo'g'i bitta ortiqcha redirect). `SiteChrome` `/` uchun
+  dashboard qobig'ini bermaydi. Bo'limlar `components/landing/*`da (pastga
+  qarang), matnlar `landing` namespace'da (uz/ru/en), rasmlar `public/landing/`.
+- `jobs/page.tsx` — **e'lonlar sahifasi** (asosiy; `2026-12-10`gacha `/` da
+  edi — barcha havolalar, qidiruv, login'dan keyingi va Google redirect'lari
+  endi `/jobs`ga): rol segmenti, qidiruv, card grid
   (filtrlar/saqlangan-qidiruvlar endi yuqoridagi `SidebarSlotContext` orqali
   `LeftSidebar`da ko'rinadi — sahifaning o'zi bitta ustun).
   Kengaytirilgan filtrlar: joylashuv (`RegionSelect`), maosh oralig'i, sort.
@@ -76,6 +88,18 @@ o'zgaradi. Admin qamrovga kirmaydi (yuqoriga qarang).
   **`2026-08-11`:** sidebar Filtrlar kartasida `Yashirilganlar (N)` toggle'i
   (`?hidden=1`) — faqat yashirilgan e'lonlarni ko'rsatuvchi alohida rejim
   (`HiddenJobRow` + `Qaytarish`/`Barchasini qaytarish`, `lib/hidden.ts`ga qarang).
+  **`2026-12-11` — ish beruvchi lentasi:** tablar ko'ruvchining roliga bog'liq.
+  Mehmon/seeker — `Hammasi`/`Ish beruvchilar`/`Ish qidiruvchilar` (o'zgarmagan).
+  **Employer** vakansiya emas, ishchi qidiradi — unga faqat `Ishchilar`
+  (`type=resume`, default) va `Mening vakansiyalarim` (`type=vacancy&postedBy=<me.id>`,
+  URL `?mine=1`; vakansiya joylagach `jobs/new` shu yerga yuboradi). Sahifa
+  `api.me()`ni o'zi chaqiradi (`viewer`: `undefined` = hali noma'lum — birinchi
+  fetch shuni kutadi, sarlavha/tablar `invisible` turadi, employer'ga job-board
+  versiyasi "miltillamaydi") va `ishzone:me-updated`ni tinglaydi — rol
+  `RoleSelectDialog` orqali almashsa lenta reload'siz yangi rolning default
+  tabiga o'tadi. Ko'rsatiladigan tab `activeRole` (rolda yo'q tab o'sha rolning
+  default'iga tushadi). Kalitlar: `jobs.tabWorkers`, `tabMyVacancies`,
+  `workersTitle`/`Subtitle`, `myVacanciesTitle`/`Subtitle`/`Empty` (uz/ru/en).
 - `jobs/new/page.tsx` — e'lon berish. Yo'nalish **multi-select chip tanlagich**
   (`MultiPills`, `form.stacks`, min 1 / max 4). Seeker uchun daraja tanlangan
   stacklar orasidagi **eng yuqori** tier (`bestTier` — frontend testidan o'tish
@@ -141,15 +165,24 @@ o'zgaradi. Admin qamrovga kirmaydi (yuqoriga qarang).
   `/u/<handle>`ga, faqat boshqa anchor bilan (Next.js `Link` bir xil route'da
   hash bilan navigatsiya qilganda avtomatik scroll qiladi, qo'shimcha JS
   shart emas).
-- `login/page.tsx` — kirish/ro'yxatdan o'tish. "Parolni unutdingizmi?" (faqat
-  login rejimida) → `forgot-password/page.tsx`. Forma ostida "yoki" ajratuvchi +
+- `login/page.tsx` + `register/page.tsx` — **alohida sahifalar** (`2026-12-10`gacha
+  bitta `/login` sahifasida register/login tablari bo'lgan, default register edi).
+  Ikkalasi ham `components/auth/AuthShell` ichida: chapda forma, `lg:`dan
+  yuqorida o'ngda foto-panel (landing fotolari), dashboard qobig'isiz. `/login`
+  — faqat kirish; `/register` — rol (`RolePicker`), ism, email, parol + tasdiq.
+  Bir-biriga havola qiladi va `?next=`ni olib o'tadi. `next` endi
+  `lib/utils.ts#safeInternalPath` orqali tozalanadi (faqat `/...` ichki yo'l;
+  `//host`, `/\host`, `https://` → `/jobs`) — open-redirect yopildi. Eski
+  `/login?mode=register` havolalari `/register`ga yo'naltiriladi. Email-kod
+  bosqichi (register `requiresVerification` yoki login `EMAIL_NOT_VERIFIED`)
+  — `components/auth/EmailCodeStep.tsx`. "Parolni unutdingizmi?" → `forgot-password/page.tsx`. Forma ostida "yoki" ajratuvchi +
   `components/GoogleSignInButton.tsx` ("Continue with Google") — **oddiy
   `<a>` havola**, `${NEXT_PUBLIC_API_URL}/api/auth/google`ga to'liq sahifa
   navigatsiyasi (Google Identity Services skripti/iframe'i **emas** — butun
   OAuth redirect oqimi backendda, batafsil `backend/CLAUDE.md` → "Continue
   with Google"). Muvaffaqiyatli bo'lsa backend brauzerni `?googleAuth=1` bilan
   qaytaradi: **yangi Google akkaunti → `/role-select`** (quyiga qarang), mavjud
-  akkaunt → `/`; xato bo'lsa `/login?googleError=<reason>`ga
+  akkaunt → `/jobs`; xato bo'lsa `/login?googleError=<reason>`ga
   — `login/page.tsx` shu query-parametrni `useEffect`da o'qib `t('googleError')`
   xabarini ko'rsatadi va parametrni URL'dan tozalaydi (bu JS `catch` bloki
   emas, chunki bu to'liq sahifa redirect). `NEXT_PUBLIC_GOOGLE_CLIENT_ID`
@@ -260,6 +293,42 @@ o'zgaradi. Admin qamrovga kirmaydi (yuqoriga qarang).
 
 ## Asosiy komponentlar
 
+- `components/auth/*` — **`/login` va `/register` uchun** (`2026-12-10`):
+  `AuthShell` (logo → `/`, `LanguageSelector`, `ThemeToggle`, forma ustuni +
+  `lg:`dan yuqorida sticky foto-panel: login — `hero.jpg`, register —
+  `city.jpg` + 3 ta afzallik), `EmailCodeStep` (6 xonali kod, qayta yuborish
+  60s cooldown). `GoogleSignInButton` va `PasswordField` ixtiyoriy
+  `className`/`inputClassName` oladi (auth sahifalarida balandroq maydonlar).
+- `components/landing/*` — **landing (`/`) bo'limlari** (`2026-12-10`):
+  `LandingPage` (yig'uvchi), `LandingHero` (bitta ekran balandligi — sarlavha,
+  matn va CTA'lar birinchi ekranda scroll'siz ko'rinadi, sarlavha `vh` bilan
+  `clamp` qilinadi; o'z nav'i: logo, havolalar,
+  `LanguageSelector`, `ThemeToggle`, Kirish/Ro'yxatdan o'tish), `WhySection`,
+  `HowSection`, `FairTestSection`, `FeaturesSection`, `EmployersSection`,
+  `FinalCtaSection` (footer ham shu yerda), `parts.tsx` (`Eyebrow`,
+  `SectionTitle`, `BrandLogo`, CTA klasslari). Hammasi server komponent
+  (`useTranslations`), faqat ichidagi `Avatar`/`LanguageSelector`/`ThemeToggle`
+  klient. Ichidagi karta/chat/profil/reyting — **illyustratsiya** (namuna
+  ma'lumot, `aria-hidden`, API'dan olinmaydi). Test oynasi illyustratsiyasida
+  to'g'ri/noto'g'ri belgisi ataylab yo'q.
+  **Animatsiya (`2026-12-11`) — AOS uslubida, `aos` paketisiz** (yangi
+  dependency yo'q): hero sahifa ochilganda CSS intro o'ynaydi
+  (`data-intro="fade-up|fade-down|fade-left|blur-up|zoom-out|grow-x"`, JS
+  shart emas); pastdagi bo'limlar scroll'da chiqadi
+  (`data-aos="fade-up|fade-down|fade-left|fade-right|zoom-in|zoom-out|grow-x|grow-y|fade"`,
+  `data-aos-delay` — 50 qadamli ms, 1200 gacha; `data-aos-duration` —
+  600/1200/1600/2000, default 900). `ScrollReveal.tsx` (klient, hech narsa
+  render qilmaydi) bitta `IntersectionObserver` bilan `data-aos-in` qo'yadi
+  (bir marta); qoidalar `globals.css` → "Landing motion". Faqat alohida
+  `translate`/`scale` xossalari harakatlanadi (`transform` emas) — Tailwind
+  `rotate-*` klasslari buzilmaydi. JS'siz yoki `prefers-reduced-motion`da
+  hech narsa yashirilmaydi. **Qoida:** `data-aos`ni o'z `transition-*`
+  klassi bor elementga (link/tugma) qo'ymang — o'rab qo'ying. `Eyebrow` va
+  `SectionTitle` qo'shimcha atributlarni ildiz elementiga uzatadi.
+  Hero nav'dagi Kirish/Ro'yxatdan o'tish tugmalari hover'da (va klaviatura
+  fokusida) foni yonidan "supurib" o'tadi: Kirish — fon chapdan kiradi,
+  Ro'yxatdan o'tish — fon o'ngga chiqib ketadi (`::before` + `origin`
+  almashinuvi, `LandingHero.tsx` → `navWipeCls`).
 - `JobCard.tsx` — bosiladigan e'lon kartasi → `JobDetailDialog` ochadi. O'zining
   `onHide` propini dialogga ham uzatadi (dialogdagi "More" tugmasi bilan yashirish).
   **`2026-08-11`** — feed kartasi hh-style "job header card" strukturasiga keltirildi:
@@ -375,7 +444,7 @@ o'zgaradi. Admin qamrovga kirmaydi (yuqoriga qarang).
   `restoreAll` (`hiddenJobs.clear()`), `backToAll` — chiqish; bo'sh holat
   `hiddenEmpty`). `filtered` pipeline'da `hiddenOnly` hidden-setni ko'rsatishga
   invert qiladi.
-- `login/page.tsx` — parolni ko'rsatish (ko'z), `confirmPassword`, `noValidate` + maydon
+- `login/page.tsx` / `register/page.tsx` — parolni ko'rsatish (ko'z), `confirmPassword`, `noValidate` + maydon
   ostidagi lokalizatsiyalangan xatolar (`auth.err*`). `jobs/new` — maosh diapazoni va
   maydon validatsiyasi (`post.err*`).
 - `components/form-field.tsx` — `login/page.tsx` va `profile/page.tsx` bo'lishadigan
@@ -473,6 +542,14 @@ qayta boshlab tez-tez sinash uchun.
   cyrillic), mono = **JetBrains Mono** (taymer, ball, kod). Tailwind: `font-sans`/`font-mono`.
 - Rol aksenti: **ish beruvchi = ko'k (primary)**, **ish qidiruvchi = yashil (success)**.
   Reyting yulduzlari = amber.
+- **Landing (`/`):** faqat token'lar — foto ustidagi bo'limlar (hero, halol
+  test, yakuniy CTA) `dark` klassini oladi va doim dark token'larda chiziladi;
+  qolganlari mavzuga (light/dark) ergashadi. Shriftlar o'sha Onest + JetBrains
+  Mono, CTA'lar `Button asChild` + `rounded-full`. Fotolar `next/image`
+  (`public/landing/`, statik fayllar — foydalanuvchi URL'lari emas).
+  Harakat: easing `cubic-bezier(0.16, 1, 0.3, 1)`, kichik masofa (32–56px),
+  ketma-ket kechikish (stagger) — batafsil "Asosiy komponentlar →
+  components/landing".
 - **Layout (e'lonlar sahifasi):** yuqorida keng qidiruv + rol segmenti; filtrlar/
   Faoliyatingiz/Saqlangan qidiruvlar/malaka-promo/mehmon-kirish endi sahifaning
   o'zida emas — `SidebarSlotContext` orqali global `LeftSidebar`da ko'rinadi
