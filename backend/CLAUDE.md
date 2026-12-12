@@ -108,7 +108,8 @@ to'qnashadi) — yangi namespace qo'shsang shu bitta io ustiga `.of(...)` och.
     so'ng brauzer frontend origin'iga (`env.clientOrigins[0]`) redirect
     qilinadi: **yangi hisob** (OAuth oqimida "seeker/employer?" formasi yo'q
     edi) `?googleAuth=1` bilan `/role-select`ga, mavjud akkaunt esa
-    `?googleAuth=1` bilan `/`ga. Bu **oddiy server redirect**, `lib/api.ts`
+    `?googleAuth=1` bilan `/jobs`ga (2026-12-10gacha `/` edi; `/` endi
+    mehmonlar uchun landing). Bu **oddiy server redirect**, `lib/api.ts`
     orqali o'tmaydi, shuning uchun `tokenStore.markAuthed()` alohida
     (`frontend/hooks/useCurrentUser.ts`da, quyiga qarang) chaqiriladi. Xato
     bo'lsa (`state` mos kelmasa, foydalanuvchi rad etsa, token almashinuvi
@@ -529,8 +530,10 @@ ixtiyoriy, `groqApiKey` bilan bir xil pattern).
 refresh, logout, logout-all, forgot-password,
 reset-password, me [GET/PATCH/DELETE]) ·
 `/test` (catalog, start, submit, auto-complete [QA-tester only], tab-switch, violation) · `/jobs`
-(GET list `?type=&level=&stack=&keyword=&location=&salaryMin=&salaryMax=&sort=`,
-`stack` comma-separated multi-list, e.g. `?stack=frontend,backend`),
+(GET list `?type=&level=&stack=&keyword=&location=&salaryMin=&salaryMax=&sort=&postedBy=`,
+`stack` comma-separated multi-list, e.g. `?stack=frontend,backend`; `postedBy` —
+muallifning user id'si (24-hex, Zod tekshiradi), employer'ning "Mening
+vakansiyalarim" tabi uchun, ommaviy ma'lumot — auth shart emas),
 GET `:id` [public, `optionalAuthenticate`], POST create, POST `:id/apply` [ariza],
 GET `:id/applications` [faqat employer]) ·
 `/users` (leaderboard · GET `profile/:handle` [ommaviy, `optionalAuthenticate`] ·

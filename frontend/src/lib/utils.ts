@@ -33,3 +33,15 @@ export function displayTier(
   }
   return best;
 }
+
+/**
+ * The `?next=` value a sign-in/sign-up page may send the user to afterwards.
+ * Only a same-site path is accepted (`/jobs/new`, `/test?x=1`); anything that
+ * could leave the site — `https://…`, protocol-relative `//evil.com`, or the
+ * backslash variant browsers normalise to it — falls back to `fallback`, so
+ * the auth pages can't be used as an open redirect.
+ */
+export function safeInternalPath(raw: string | null | undefined, fallback = '/jobs'): string {
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return fallback;
+  return raw;
+}

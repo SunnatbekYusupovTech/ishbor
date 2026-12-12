@@ -23,7 +23,8 @@ Ish e'lonlari tizimi, kengaytirilgan filtrlar, yangi admin panel, narx/tariflar 
 ### Frontend
 | Fayl | Vazifasi |
 |---|---|
-| `frontend/src/app/[locale]/page.tsx` | E'lonlar asosiy sahifasi |
+| `frontend/src/app/[locale]/jobs/page.tsx` | E'lonlar asosiy sahifasi (`/jobs`; 2026-12-10gacha `/` da edi) |
+| `frontend/src/app/[locale]/page.tsx` + `frontend/src/components/landing/*` | Bosh sahifa (landing, mehmonlar uchun) |
 | `frontend/src/app/[locale]/jobs/new/page.tsx` | Yangi e'lon berish |
 | `frontend/src/components/JobCard.tsx` | E'lon kartasi |
 | `frontend/src/components/JobDetailDialog.tsx` | E'lon detallari modal |
@@ -51,6 +52,10 @@ Ish e'lonlari tizimi, kengaytirilgan filtrlar, yangi admin panel, narx/tariflar 
     - Sessions (`/admin/sessions`) — status filter, anti-cheat loglari
     - Questions (`/admin/questions`) — texnologiya va qiyinchilik bo'yicha filter
     - `SiteNav` ga admin linki (faqat admin roliga)
+- [x] **Ish beruvchi lentasi (2026-12-11):** ish beruvchi `/jobs`da vakansiyalar
+  o'rniga ishchilarni (rezyumelar) ko'radi; tablari — "Ishchilar" (default) va
+  "Mening vakansiyalarim" (`GET /jobs?postedBy=<id>`, `?mine=1`). Vakansiya
+  joylagach shu tabga tushadi. Rol jonli almashtirilsa lenta ham almashadi.
 - [ ] **Narxlar / tariflar:** e'lon joylash uchun to'lov / premium e'lonlar
 - [ ] **Bug tracking / fixes (navbatdagi):**
 

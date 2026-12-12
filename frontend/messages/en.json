@@ -86,7 +86,21 @@
     "useAnotherEmail": "Use a different email",
     "orDivider": "or",
     "continueWithGoogle": "Continue with Google",
-    "googleError": "Google sign-in failed. Please try again."
+    "googleError": "Google sign-in failed. Please try again.",
+    "loginHeading": "Welcome back",
+    "loginSubheading": "Log in to pick up your jobs, applications and chats.",
+    "noAccount": "No account yet?",
+    "registerLink": "Sign up",
+    "registerHeading": "Create your account",
+    "registerSubheading": "It takes a minute — then take the test and earn a verified level.",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Log in",
+    "loginAsideTitle": "Your skills are your best résumé.",
+    "loginAsideBody": "Your verified level travels with every application you send.",
+    "registerAsideTitle": "One account — test, jobs and chat.",
+    "registerPerk1": "A verified level for each track",
+    "registerPerk2": "Apply and message employers right here",
+    "registerPerk3": "A public profile with levels, portfolio and reviews"
   },
   "jobs": {
     "title": "Job listings",
@@ -156,7 +170,14 @@
     "hiddenEmpty": "No hidden listings.",
     "unhide": "Restore",
     "restoreAll": "Restore all",
-    "backToAll": "All listings"
+    "backToAll": "All listings",
+    "tabWorkers": "Candidates",
+    "tabMyVacancies": "My vacancies",
+    "workersTitle": "Candidates",
+    "workersSubtitle": "Job seekers' résumés, with their verified level. Filter by track and level.",
+    "myVacanciesTitle": "My vacancies",
+    "myVacanciesSubtitle": "The vacancies you posted. Applications are inside each one.",
+    "myVacanciesEmpty": "You haven't posted a vacancy yet."
   },
   "header": {
     "city": "Tashkent",
@@ -575,6 +596,170 @@
       "inappropriate": "Inappropriate content",
       "incorrect-salary": "Incorrect salary shown",
       "fake": "Fake job"
+    }
+  },
+  "landing": {
+    "nav": {
+      "jobs": "Jobs",
+      "test": "Skill test",
+      "leaderboard": "Leaderboard",
+      "employers": "For employers",
+      "login": "Log in",
+      "register": "Sign up"
+    },
+    "hero": {
+      "eyebrow": "Skill test + job board · for IT specialists",
+      "title1": "Prove your skills.",
+      "title2": "Get hired faster.",
+      "lead": "Take a proctored test and earn a verified level. Employers find you by your results, not by the words on your résumé.",
+      "ctaTest": "Start the test",
+      "ctaJobs": "Browse jobs",
+      "employerHint": "Hiring?",
+      "employerLink": "Post a job",
+      "employerTail": "— candidates arrive with a verified level.",
+      "cardRole": "Frontend developer · Tashkent",
+      "cardVerified": "Verified",
+      "cardSteps": "step 4 of 6"
+    },
+    "why": {
+      "label": "Why Ishzone",
+      "statement": "Every résumé says <q>“I know React”</q>.",
+      "statementRest": "Employers can't check it, and candidates can't prove it. Ishzone closes that gap.",
+      "seekerTitle": "For job seekers",
+      "seekerBody": "Your knowledge is confirmed by a test result. Your level in each track shows on your profile and on your résumé listing.",
+      "employerTitle": "For employers",
+      "employerBody": "A candidate's level is checked up front. Every application comes with the full profile, portfolio and reviews — before the interview.",
+      "facts": {
+        "directions": {
+          "n": "4",
+          "title": "tracks",
+          "body": "Frontend, Backend, Fullstack and Mobile"
+        },
+        "levels": {
+          "n": "6",
+          "title": "verified levels",
+          "body": "From Junior to Strong Senior"
+        },
+        "languages": {
+          "n": "3",
+          "title": "languages",
+          "body": "Uzbek, Russian and English"
+        },
+        "profile": {
+          "n": "1",
+          "title": "link",
+          "body": "/u/username — levels, portfolio and reviews on one page"
+        }
+      }
+    },
+    "how": {
+      "label": "How it works",
+      "title": "Three steps —",
+      "titleMuted": "and your level is verified.",
+      "step1Title": "Pick your track",
+      "step1Body": "Frontend, Backend, Fullstack or Mobile — then tick the technologies you know.",
+      "step2Title": "Take the test",
+      "step2Body": "Each question is timed. The test runs full-screen and proctored, so the result is honest.",
+      "step3Title": "Get your level",
+      "step3Body": "The result goes on your profile, and you can post a résumé with your verified level.",
+      "cta": "Start the test",
+      "mock": {
+        "direction": "Track",
+        "question": "Question 7 / 15",
+        "questionText": "When does <code>useEffect(fn, [])</code> run in a component?",
+        "optA": "After every render",
+        "optB": "Only after the first mount",
+        "optC": "Only on unmount",
+        "optD": "Before a state change",
+        "antiCheat": "Anti-cheat on · 0",
+        "next": "Next",
+        "result": "Result · Frontend",
+        "passed": "technologies passed",
+        "verified": "{level} — verified",
+        "unlocked": "Résumé posting unlocked"
+      }
+    },
+    "fair": {
+      "label": "Fair test",
+      "title": "A fair test —",
+      "titleMuted": "a level you can trust.",
+      "body": "A level is only granted through the test — you can't just type it in. That's why employers trust it. Every technology you pass moves you up one step.",
+      "signals": {
+        "tab": "Switching tabs",
+        "copy": "Copy / paste",
+        "devtools": "Opening DevTools",
+        "fullscreen": "Leaving full-screen"
+      },
+      "caption": "Every violation is logged and you get a warning. Go past the limit and the test is stopped.",
+      "levelsCount": "levels · per track",
+      "techCount": "{count, plural, one {# technology} other {# technologies}}",
+      "rule": "Frontend, Backend, Fullstack and Mobile — each track gets its own level."
+    },
+    "features": {
+      "label": "Features",
+      "title": "From job search to job offer —",
+      "titleMuted": "in one place.",
+      "body": "Listings, applications, chat and your profile are all connected. Nothing to copy over to another site.",
+      "feedTitle": "Job feed",
+      "feedBody": "Filter jobs and résumés by track, level, region and salary.",
+      "chatTitle": "Applications and live chat",
+      "chatBody": "Apply and a chat opens on its own. Replies arrive in real time.",
+      "profileTitle": "Public profile",
+      "profileBody": "One link — levels, portfolio and reviews.",
+      "rankTitle": "Leaderboard",
+      "rankBody": "Top results, visible to everyone.",
+      "rankCta": "Full leaderboard",
+      "extrasTitle": "Handy extras",
+      "extrasBody": "Make the feed your own.",
+      "extraSaved": "Saved listings",
+      "extraHide": "Hide listings you don't need",
+      "extraBlock": "Hide a company",
+      "extraLangs": "O'zbek · Русский · English",
+      "extraDark": "Dark mode",
+      "mock": {
+        "vacancy": "Vacancy",
+        "posted": "2 hours ago",
+        "level": "Level",
+        "direction": "Track",
+        "location": "Location",
+        "city": "Tashkent",
+        "region": "Tashkent city",
+        "contact": "Contact",
+        "accepted": "Application accepted",
+        "msg1": "Hi! We've looked at your profile. Do you have time for a short call tomorrow?",
+        "msg2": "Sure, 11:00 works for me.",
+        "msg3": "Great, it's a deal. I'll send the address.",
+        "typing": "{name} is typing…"
+      }
+    },
+    "employers": {
+      "label": "For employers",
+      "title": "Know the candidate",
+      "titleMuted": "before the interview.",
+      "point1Strong": "Post a job",
+      "point1": "— with track, level, salary and region.",
+      "point2Strong": "See full applications",
+      "point2": "— verified level, skills, portfolio and reviews.",
+      "point3Strong": "Accept or decline",
+      "point3": "— and talk in the chat right here.",
+      "cta": "Post a job",
+      "ctaSecondary": "Browse résumés",
+      "mock": {
+        "applications": "Applications",
+        "applicationFor": "Application · {title}",
+        "message": "Hi! Your opening caught my eye — I have 2 years of React and 6 projects in my portfolio.",
+        "reviews": "8 reviews",
+        "accept": "Accept",
+        "reject": "Decline"
+      }
+    },
+    "final": {
+      "eyebrow": "Getting started takes a minute",
+      "title": "Your next job starts with one test.",
+      "body": "Sign up, pick your track and take the test whenever it suits you."
+    },
+    "footer": {
+      "rights": "© {year} Ishzone"
     }
   }
 }

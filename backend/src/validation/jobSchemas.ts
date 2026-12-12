@@ -12,6 +12,12 @@ export const listJobsSchema = z.object({
     salaryMin: z.coerce.number().min(0).optional(),
     salaryMax: z.coerce.number().min(0).optional(),
     sort: z.enum(['newest', 'oldest', 'salary_asc', 'salary_desc']).optional(),
+    // Author's user id — an employer's "My vacancies" tab. Public data (every
+    // listing already names its author), so no auth is needed for it.
+    postedBy: z
+      .string()
+      .regex(/^[a-f\d]{24}$/i)
+      .optional(),
   }),
 });
 

@@ -34,6 +34,7 @@ export function PasswordField({
   hideLabel,
   autoComplete,
   maxLength,
+  inputClassName,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -44,6 +45,8 @@ export function PasswordField({
   hideLabel: string;
   autoComplete?: string;
   maxLength?: number;
+  /** Extra classes for the input itself (e.g. a taller field on the auth pages). */
+  inputClassName?: string;
 }) {
   return (
     <div className="relative">
@@ -54,7 +57,7 @@ export function PasswordField({
         maxLength={maxLength}
         aria-invalid={invalid}
         autoComplete={autoComplete}
-        className={cn(inputCls, 'pr-10', invalid ? 'border-destructive' : 'border-input')}
+        className={cn(inputCls, 'pr-10', invalid ? 'border-destructive' : 'border-input', inputClassName)}
       />
       <button
         type="button"

@@ -54,7 +54,7 @@ export default function ForgotPasswordPage() {
   // user click "Log in" themselves.
   useEffect(() => {
     if (step !== 'success') return;
-    const id = setTimeout(() => router.push('/login?mode=login' as '/login'), SUCCESS_REDIRECT_MS);
+    const id = setTimeout(() => router.push('/login'), SUCCESS_REDIRECT_MS);
     return () => clearTimeout(id);
   }, [step, router]);
 
@@ -311,7 +311,7 @@ export default function ForgotPasswordPage() {
               <h2 className="text-lg font-semibold">{t('resetSuccessTitle')}</h2>
               <p className="text-sm text-muted-foreground">{t('resetSuccessBody')}</p>
               <Button asChild className="w-full">
-                <Link href={'/login?mode=login' as '/login'}>{t('goToLogin')}</Link>
+                <Link href="/login">{t('goToLogin')}</Link>
               </Button>
             </div>
           )}

@@ -38,11 +38,13 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000';
  * so the browser attaches them automatically. `AUTHED_MARKER` is a separate,
  * **non**-httpOnly cookie (readable via `js-cookie`) that only records "was
  * the last auth call successful" — a cheap synchronous hint for pages that
- * want to redirect before the async `api.me()` round-trip resolves. It is
- * never sent to the server and carries no security weight; the real gate on
- * every request is still the httpOnly cookie the browser sends on its own.
+ * want to redirect before the async `api.me()` round-trip resolves. The API
+ * never reads it and it carries no security weight; the real gate on every
+ * request is still the httpOnly cookie the browser sends on its own. It is
+ * exported because the landing page (`app/[locale]/page.tsx`) reads it on
+ * the Next server to send signed-in users straight to `/jobs`.
  */
-const AUTHED_MARKER = 'ishzone_authed';
+export const AUTHED_MARKER = 'ishzone_authed';
 
 /**
  * Fired synchronously whenever `markAuthed`/`clear` run, so `useCurrentUser`
@@ -375,9 +377,12 @@ export const api = {
     salaryMin?: number;
     salaryMax?: number;
     sort?: string;
+    /** One author's listings (user id) — the employer's "My vacancies" tab. */
+    postedBy?: string;
   } = {}) => {
     const qs = new URLSearchParams();
     if (filters.type) qs.set('type', filters.type);
+    if (filters.postedBy) qs.set('postedBy', filters.postedBy);
     if (filters.level) qs.set('level', filters.level);
     if (filters.stack) qs.set('stack', filters.stack);
     if (filters.keyword) qs.set('keyword', filters.keyword);

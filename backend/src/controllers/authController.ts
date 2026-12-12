@@ -489,8 +489,10 @@ export const googleAuthCallback = asyncHandler(async (req: Request, res: Respons
   // wrapper, so nothing else would set the non-httpOnly "looks logged in"
   // UI marker. Brand-new accounts (no prior email/password signup) go to
   // the role-select screen first — the OAuth redirect had no place to ask
-  // "who are you?" — everyone else straight back to the feed.
-  const successUrl = new URL(created ? '/role-select' : '/', frontendOrigin());
+  // "who are you?" — everyone else straight back to the feed (`/jobs`; `/`
+  // is the guest landing page and would not see the marker in time to
+  // redirect, since `useCurrentUser` sets it client-side).
+  const successUrl = new URL(created ? '/role-select' : '/jobs', frontendOrigin());
   successUrl.searchParams.set('googleAuth', '1');
   res.redirect(successUrl.toString());
 });

@@ -52,6 +52,9 @@ Autentifikatsiya, xavfsizlik, anti-cheat tizimi va backend infratuzilmasi. Foyda
       shunday chiqardi) — endi `proctor.limitUnknown` tarjima kaliti orqali uch tilda to'g'ri ko'rsatiladi.
 - [x] **Server tomonda taymer nazorati** — `testController.ts`da `Session.deadline` bilan tekshiriladi (⚠️ eng muhim, tasdiqlandi)
 - [x] **Rate-limiting** — `middleware/rateLimiter.ts`, `/auth/login` va `/auth/register` uchun 15 daqiqada 10 urinish (2026-07-19)
+- [x] **Alohida `/login` va `/register` sahifalari** — `login/page.tsx` (faqat kirish) +
+  yangi `register/page.tsx`, umumiy `components/auth/AuthShell` + `EmailCodeStep`;
+  `?next=` `safeInternalPath` bilan tozalanadi (open-redirect yopildi) (2026-12-10)
 - [x] Input sanitizatsiya (NoSQL injection himoyasi) — `middleware/sanitize.ts`, global ulandi (2026-07-19)
 - [x] `helmet` sozlamalarini qattiqlashtirish — CSP, CORP, shartli HSTS (2026-07-19)
 - [x] **JWT refresh token** — opaque token + `RefreshToken` modeli, rotatsiya,
